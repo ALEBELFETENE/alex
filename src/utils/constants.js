@@ -45,11 +45,6 @@ export const API_ENDPOINTS = {
   PROJECTS: '/projects',
   SKILLS: '/skills',
   CONTACT: '/contact',
-  AUTH: {
-    LOGIN: '/auth/login',
-    REGISTER: '/auth/register',
-    PROFILE: '/auth/profile'
-  },
   UPLOAD: '/upload'
 }
 
@@ -63,8 +58,6 @@ export const VALIDATION_RULES = {
 
 // Local storage keys
 export const STORAGE_KEYS = {
-  AUTH_TOKEN: 'auth_token',
-  USER: 'user',
   THEME: 'theme',
   LANGUAGE: 'language'
 }

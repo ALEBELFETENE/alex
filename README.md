@@ -1,38 +1,42 @@
 # frontend
 
-This template should help get you started developing with Vue 3 in Vite.
+Personal portfolio frontend built with React and Vite.
 
-## Recommended IDE Setup
+## Stack
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- React 18
+- React Router 6
+- Vite 7
+- ESLint (flat config)
+- Prettier
 
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd) 
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+## Getting Started
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Compile and Minify for Production
+## Scripts
 
 ```sh
-npm run build
+npm run dev          # start local dev server
+npm run build        # production build
+npm run preview      # preview production build
+npm run lint         # lint source files
+npm run lint:fix     # auto-fix lint issues
+npm run format       # apply prettier formatting
+npm run format:check # check formatting only
 ```
+
+## Notes
+
+- Path alias `@` maps to `src`.
+- This portfolio is a static frontend and does not require a backend service.
+- All content is served from local portfolio data.
+
+## Portfolio Blueprint Docs
+
+- Home copy template: [docs/portfolio-home-copy-template.md](docs/portfolio-home-copy-template.md)
+- Project case study template: [docs/project-case-study-template.md](docs/project-case-study-template.md)
+- Full-stack quality checklist: [docs/fullstack-portfolio-checklist.md](docs/fullstack-portfolio-checklist.md)

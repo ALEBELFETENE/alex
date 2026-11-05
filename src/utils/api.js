@@ -15,15 +15,9 @@ class ApiClient {
       ...options
     }
 
-    // Add auth token if available
-    const token = localStorage.getItem('auth_token')
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`
-    }
-
     try {
       const response = await fetch(url, config)
-      
+
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`)
       }
@@ -97,25 +91,6 @@ class ApiClient {
       body: JSON.stringify(formData)
     })
   }
-
-  // Auth API
-  async login(credentials) {
-    return this.request('/auth/login', {
-      method: 'POST',
-      body: JSON.stringify(credentials)
-    })
-  }
-
-  async register(userData) {
-    return this.request('/auth/register', {
-      method: 'POST',
-      body: JSON.stringify(userData)
-    })
-  }
-
-  async getProfile() {
-    return this.request('/auth/profile')
-  }
 }
 
 // Create and export a singleton instance
@@ -129,10 +104,7 @@ export const apiUtils = {
 
     const response = await fetch(`${API_BASE_URL}/upload`, {
       method: 'POST',
-      body: formData,
-      headers: {
-        'Authorization': `Bearer ${localStorage.getItem('auth_token')}`
-      }
+      body: formData
     })
 
     if (!response.ok) {
@@ -153,23 +125,23 @@ export const apiUtils = {
     if (error.message.includes('NetworkError')) {
       return 'Network error: Please check your internet connection'
     }
-    
+
     if (error.message.includes('401')) {
       return 'Authentication failed. Please login again.'
     }
-    
+
     if (error.message.includes('403')) {
       return 'You do not have permission to perform this action.'
     }
-    
+
     if (error.message.includes('404')) {
       return 'Resource not found.'
     }
-    
+
     if (error.message.includes('500')) {
       return 'Server error. Please try again later.'
     }
-    
+
     return error.message || 'An unexpected error occurred'
   }
 }
